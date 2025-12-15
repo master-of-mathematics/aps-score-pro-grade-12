@@ -414,6 +414,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         mitClose.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F4, java.awt.event.InputEvent.ALT_DOWN_MASK));
         mitClose.setText("Close");
         mitClose.setToolTipText("Close the Program");
+        mitClose.addActionListener(this::mitCloseActionPerformed);
         mnuFile.add(mitClose);
 
         mnbMenu.add(mnuFile);
@@ -433,6 +434,16 @@ public class APSScoreProUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    /**
+     * Closes the program when the user decides to click on the "Close" menu
+     * item, or when the shortcut Alt+F4 is used.
+     * 
+     * @param evt
+     */
+    private void mitCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mitCloseActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_mitCloseActionPerformed
 
     /**
      * @param args the command line arguments
