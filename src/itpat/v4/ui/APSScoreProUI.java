@@ -167,6 +167,16 @@ public class APSScoreProUI extends javax.swing.JFrame {
         txfEditSubjectRequirementAPS2 = new javax.swing.JTextField();
         btnEditDeleteDegree = new javax.swing.JButton();
         pnlHelp = new javax.swing.JPanel();
+        btnHelpEdit = new javax.swing.JButton();
+        scpHelpScroll = new javax.swing.JScrollPane();
+        txaHelpDisplay = new javax.swing.JTextArea();
+        lblHelpHelp = new javax.swing.JLabel();
+        lblHelpText = new javax.swing.JLabel();
+        btnHelpCalc = new javax.swing.JButton();
+        btnHelpView = new javax.swing.JButton();
+        btnHelpAccount = new javax.swing.JButton();
+        btnHelpSignUp = new javax.swing.JButton();
+        btnHelpLogin = new javax.swing.JButton();
         mnbMenu = new javax.swing.JMenuBar();
         mnuFile = new javax.swing.JMenu();
         mitAccount = new javax.swing.JMenuItem();
@@ -985,15 +995,78 @@ public class APSScoreProUI extends javax.swing.JFrame {
 
         tbpTabs.addTab("Edit Degrees", pnlEdit);
 
+        btnHelpEdit.setText("Edit Degree");
+
+        txaHelpDisplay.setEditable(false);
+        txaHelpDisplay.setColumns(20);
+        txaHelpDisplay.setLineWrap(true);
+        txaHelpDisplay.setRows(5);
+        txaHelpDisplay.setWrapStyleWord(true);
+        scpHelpScroll.setViewportView(txaHelpDisplay);
+
+        lblHelpHelp.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblHelpHelp.setText("Help");
+
+        lblHelpText.setText("Click on one of the buttons to get help on a topic:");
+
+        btnHelpCalc.setText("APS Calculator");
+
+        btnHelpView.setText("View Degree");
+
+        btnHelpAccount.setText("Account Settings");
+
+        btnHelpSignUp.setText("Sign Up");
+
+        btnHelpLogin.setText("Login");
+
         javax.swing.GroupLayout pnlHelpLayout = new javax.swing.GroupLayout(pnlHelp);
         pnlHelp.setLayout(pnlHelpLayout);
         pnlHelpLayout.setHorizontalGroup(
             pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1022, Short.MAX_VALUE)
+            .addGroup(pnlHelpLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlHelpLayout.createSequentialGroup()
+                        .addGroup(pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnHelpCalc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnHelpView, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnHelpEdit, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnHelpAccount, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnHelpLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnHelpSignUp, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(13, 13, 13)
+                        .addComponent(scpHelpScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 877, Short.MAX_VALUE))
+                    .addGroup(pnlHelpLayout.createSequentialGroup()
+                        .addGroup(pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblHelpHelp)
+                            .addComponent(lblHelpText))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         pnlHelpLayout.setVerticalGroup(
             pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 760, Short.MAX_VALUE)
+            .addGroup(pnlHelpLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblHelpHelp)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblHelpText)
+                .addGap(18, 18, 18)
+                .addGroup(pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlHelpLayout.createSequentialGroup()
+                        .addComponent(btnHelpCalc)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHelpView)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHelpEdit)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHelpAccount)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHelpSignUp)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHelpLogin)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(scpHelpScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 688, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         tbpTabs.addTab("Help", pnlHelp);
@@ -1010,11 +1083,13 @@ public class APSScoreProUI extends javax.swing.JFrame {
         mitLogout.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mitLogout.setText("Log Out");
         mitLogout.setToolTipText("Sign Out of the Program");
+        mitLogout.addActionListener(this::mitLogoutActionPerformed);
         mnuFile.add(mitLogout);
 
         mitSignUp.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_U, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mitSignUp.setText("Sign Up");
         mitSignUp.setToolTipText("Create a new APS Score Pro Account");
+        mitSignUp.addActionListener(this::mitSignUpActionPerformed);
         mnuFile.add(mitSignUp);
         mnuFile.add(sepSeparator2);
 
@@ -1095,6 +1170,24 @@ public class APSScoreProUI extends javax.swing.JFrame {
     }//GEN-LAST:event_mitAccountActionPerformed
 
     /**
+     * JFrame Event Handler to switch from Main UI to Login UI
+     * @param evt 
+     */
+    private void mitLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mitLogoutActionPerformed
+        this.setVisible(false);
+        frmLogin.setVisible(true);
+    }//GEN-LAST:event_mitLogoutActionPerformed
+
+    /**
+     * JFrame Event Handler to switch from Main UI to Sign Up UI
+     * @param evt 
+     */
+    private void mitSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mitSignUpActionPerformed
+        this.setVisible(false);
+        frmSignUp.setVisible(true);
+    }//GEN-LAST:event_mitSignUpActionPerformed
+
+    /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -1130,6 +1223,12 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JButton btnEditAddDegree;
     private javax.swing.JButton btnEditDeleteDegree;
     private javax.swing.JButton btnEditModifyDegree;
+    private javax.swing.JButton btnHelpAccount;
+    private javax.swing.JButton btnHelpCalc;
+    private javax.swing.JButton btnHelpEdit;
+    private javax.swing.JButton btnHelpLogin;
+    private javax.swing.JButton btnHelpSignUp;
+    private javax.swing.JButton btnHelpView;
     private javax.swing.JButton btnLoginLogin;
     private javax.swing.JButton btnLoginSignUp;
     private javax.swing.JButton btnSignupLogin;
@@ -1186,6 +1285,8 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JLabel lblEditSubjectRequirementAPS2;
     private javax.swing.JLabel lblEditSubjectRequirements;
     private javax.swing.JLabel lblEditUniversity;
+    private javax.swing.JLabel lblHelpHelp;
+    private javax.swing.JLabel lblHelpText;
     private javax.swing.JLabel lblLoginError;
     private javax.swing.JLabel lblLoginPassword;
     private javax.swing.JLabel lblLoginUniversity;
@@ -1218,12 +1319,14 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JPasswordField pwdLoginPassword;
     private javax.swing.JPasswordField pwdSignupPassword;
     private javax.swing.JScrollPane scpEditScroll;
+    private javax.swing.JScrollPane scpHelpScroll;
     private javax.swing.JScrollPane scpViewScroll;
     private javax.swing.JPopupMenu.Separator sepSeparator1;
     private javax.swing.JPopupMenu.Separator sepSeparator2;
     private javax.swing.JTabbedPane tbpTabs;
     private javax.swing.JToggleButton tbtnViewUseMyAPS;
     private javax.swing.JTextArea txaEditDescription;
+    private javax.swing.JTextArea txaHelpDisplay;
     private javax.swing.JTextArea txaViewDescription;
     private javax.swing.JTextField txfAccountUsername;
     private javax.swing.JTextField txfCalcFAL;
