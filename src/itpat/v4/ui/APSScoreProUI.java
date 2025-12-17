@@ -21,6 +21,11 @@ public class APSScoreProUI extends javax.swing.JFrame {
     public APSScoreProUI() {
         initComponents();
         
+        this.setLocationRelativeTo(null); // Centre the windows on the screen
+        frmAccount.setLocationRelativeTo(null);
+        frmLogin.setLocationRelativeTo(null);
+        frmSignUp.setLocationRelativeTo(null);
+        
         frmLogin.setIconImage(logo.getImage()); // Set the various ui logos to 
         frmSignUp.setIconImage(logo.getImage()); // APS Score Pro logo
         frmAccount.setIconImage(logo.getImage());
