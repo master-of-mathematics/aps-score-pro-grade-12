@@ -4,6 +4,8 @@
  */
 package itpat.v4.ui;
 
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author Jethro
@@ -11,12 +13,17 @@ package itpat.v4.ui;
 public class APSScoreProUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(APSScoreProUI.class.getName());
+    private static final ImageIcon logo = new ImageIcon("resources/Images/logo.png");
 
     /**
      * Creates new form APSScoreProUI
      */
     public APSScoreProUI() {
         initComponents();
+        
+        frmLogin.setIconImage(logo.getImage()); // Set the various ui logos to 
+        frmSignUp.setIconImage(logo.getImage()); // APS Score Pro logo
+        frmAccount.setIconImage(logo.getImage());
         
         this.setVisible(false); // Show the login screen on start-up
         frmLogin.setVisible(true);
@@ -32,17 +39,17 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private void initComponents() {
 
         frmLogin = new javax.swing.JFrame();
-        lblLoginUniversity = new javax.swing.JLabel();
-        cmbLoginUniversity = new javax.swing.JComboBox<>();
-        pwdLoginPassword = new javax.swing.JPasswordField();
         lblLoginUserType = new javax.swing.JLabel();
         cmbLoginUserType = new javax.swing.JComboBox<>();
         lblLoginUsername = new javax.swing.JLabel();
         lblLoginPassword = new javax.swing.JLabel();
         txfLoginUsername = new javax.swing.JTextField();
         btnLoginLogin = new javax.swing.JButton();
+        btnLoginSignUp = new javax.swing.JButton();
+        lblLoginUniversity = new javax.swing.JLabel();
+        cmbLoginUniversity = new javax.swing.JComboBox<>();
+        pwdLoginPassword = new javax.swing.JPasswordField();
         lblLoginError = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
         frmSignUp = new javax.swing.JFrame();
         frmAccount = new javax.swing.JFrame();
         tbpTabs = new javax.swing.JTabbedPane();
@@ -95,18 +102,15 @@ public class APSScoreProUI extends javax.swing.JFrame {
         sepSeparator = new javax.swing.JPopupMenu.Separator();
         mitClose = new javax.swing.JMenuItem();
 
-        frmLogin.setBounds(new java.awt.Rectangle(0, 0, 400, 300));
-        frmLogin.setPreferredSize(new java.awt.Dimension(400, 300));
-
-        lblLoginUniversity.setText("I am from");
-
-        cmbLoginUniversity.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        pwdLoginPassword.setText("pass");
+        frmLogin.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmLogin.setTitle("Login");
+        frmLogin.setBounds(new java.awt.Rectangle(0, 0, 450, 400));
+        frmLogin.setName("Login"); // NOI18N
 
         lblLoginUserType.setText("I am a ");
 
         cmbLoginUserType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student", "University Member" }));
+        cmbLoginUserType.addActionListener(this::cmbLoginUserTypeActionPerformed);
 
         lblLoginUsername.setText("Username");
 
@@ -114,34 +118,42 @@ public class APSScoreProUI extends javax.swing.JFrame {
 
         txfLoginUsername.setText("user");
 
-        btnLoginLogin.setText("Log In");
+        btnLoginLogin.setText("Login");
+        btnLoginLogin.addActionListener(this::btnLoginLoginActionPerformed);
+
+        btnLoginSignUp.setText("Sign Up");
+        btnLoginSignUp.addActionListener(this::btnLoginSignUpActionPerformed);
+
+        lblLoginUniversity.setText("I am from");
+
+        cmbLoginUniversity.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        pwdLoginPassword.setText("pass");
 
         lblLoginError.setForeground(java.awt.Color.red);
-        lblLoginError.setText("Error Occurred!");
-
-        jButton1.setText("Sign Up");
+        lblLoginError.setText("Error Occured!");
 
         javax.swing.GroupLayout frmLoginLayout = new javax.swing.GroupLayout(frmLogin.getContentPane());
         frmLogin.getContentPane().setLayout(frmLoginLayout);
         frmLoginLayout.setHorizontalGroup(
             frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(frmLoginLayout.createSequentialGroup()
-                .addGap(59, 59, 59)
+                .addGap(55, 55, 55)
                 .addGroup(frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(frmLoginLayout.createSequentialGroup()
                         .addComponent(lblLoginError)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, frmLoginLayout.createSequentialGroup()
-                        .addGroup(frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(frmLoginLayout.createSequentialGroup()
+                        .addGroup(frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(frmLoginLayout.createSequentialGroup()
-                                .addComponent(btnLoginLogin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGap(27, 27, 27)
-                                .addComponent(jButton1))
-                            .addGroup(frmLoginLayout.createSequentialGroup()
+                                .addComponent(btnLoginLogin)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnLoginSignUp))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, frmLoginLayout.createSequentialGroup()
                                 .addComponent(lblLoginUserType)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(cmbLoginUserType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, frmLoginLayout.createSequentialGroup()
+                            .addGroup(frmLoginLayout.createSequentialGroup()
                                 .addGroup(frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, frmLoginLayout.createSequentialGroup()
                                         .addComponent(lblLoginUsername)
@@ -155,12 +167,12 @@ public class APSScoreProUI extends javax.swing.JFrame {
                                     .addComponent(pwdLoginPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 112, Short.MAX_VALUE)
                                     .addComponent(txfLoginUsername)
                                     .addComponent(cmbLoginUniversity, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                        .addGap(62, 62, 62))))
+                        .addGap(66, 66, 66))))
         );
         frmLoginLayout.setVerticalGroup(
             frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(frmLoginLayout.createSequentialGroup()
-                .addGap(72, 72, 72)
+                .addGap(73, 73, 73)
                 .addGroup(frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(frmLoginLayout.createSequentialGroup()
                         .addGap(5, 5, 5)
@@ -182,13 +194,12 @@ public class APSScoreProUI extends javax.swing.JFrame {
                         .addGap(3, 3, 3)
                         .addComponent(lblLoginPassword))
                     .addComponent(pwdLoginPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(43, 43, 43)
                 .addComponent(lblLoginError)
-                .addGap(51, 51, 51)
+                .addGap(18, 18, 18)
                 .addGroup(frmLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLoginLogin)
-                    .addComponent(jButton1))
-                .addContainerGap(88, Short.MAX_VALUE))
+                    .addComponent(btnLoginSignUp)))
         );
 
         javax.swing.GroupLayout frmSignUpLayout = new javax.swing.GroupLayout(frmSignUp.getContentPane());
@@ -440,10 +451,10 @@ public class APSScoreProUI extends javax.swing.JFrame {
                     .addComponent(cmbCalcMethod, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblCalcMethod))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlCalcLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCalcCalculateAPS)
+                .addGroup(pnlCalcLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnCalcCalculateAPS, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(btnCalcMinus)
-                    .addComponent(btnCalcPlus))
+                    .addComponent(btnCalcPlus, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlCalcLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCalcScore)
@@ -544,6 +555,41 @@ public class APSScoreProUI extends javax.swing.JFrame {
         System.exit(0);
     }//GEN-LAST:event_mitCloseActionPerformed
 
+    private void cmbLoginUserTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbLoginUserTypeActionPerformed
+        if (cmbLoginUserType.getSelectedItem().equals("University Member")) {
+            lblLoginUniversity.setVisible(true);
+            cmbLoginUniversity.setVisible(true);
+            lblLoginUsername.setVisible(true);
+            txfLoginUsername.setVisible(true);
+            lblLoginPassword.setVisible(true);
+            pwdLoginPassword.setVisible(true);
+            btnLoginSignUp.setVisible(true);
+        } else {
+            lblLoginUniversity.setVisible(false);
+            cmbLoginUniversity.setVisible(false);
+            lblLoginUsername.setVisible(false);
+            txfLoginUsername.setVisible(false);
+            lblLoginPassword.setVisible(false);
+            pwdLoginPassword.setVisible(false);
+            btnLoginSignUp.setVisible(false);
+        }
+    }//GEN-LAST:event_cmbLoginUserTypeActionPerformed
+
+    private void btnLoginSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginSignUpActionPerformed
+        frmLogin.setVisible(false);
+        frmSignUp.setVisible(true);
+    }//GEN-LAST:event_btnLoginSignUpActionPerformed
+
+    /**
+     * JFrame Event Handler for user login
+     * 
+     * @param evt 
+     */
+    private void btnLoginLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginLoginActionPerformed
+        frmLogin.setVisible(false);
+        this.setVisible(true);
+    }//GEN-LAST:event_btnLoginLoginActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -574,13 +620,13 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JButton btnCalcMinus;
     private javax.swing.JButton btnCalcPlus;
     private javax.swing.JButton btnLoginLogin;
+    private javax.swing.JButton btnLoginSignUp;
     private javax.swing.JComboBox<String> cmbCalcMethod;
     private javax.swing.JComboBox<String> cmbLoginUniversity;
     private javax.swing.JComboBox<String> cmbLoginUserType;
     private javax.swing.JFrame frmAccount;
     private javax.swing.JFrame frmLogin;
     private javax.swing.JFrame frmSignUp;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel lblCalcFAL;
     private javax.swing.JLabel lblCalcHL;
     private javax.swing.JLabel lblCalcLO;
