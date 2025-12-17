@@ -68,6 +68,17 @@ public class APSScoreProUI extends javax.swing.JFrame {
         pwdSignupPassword = new javax.swing.JPasswordField();
         lblSignUpError = new javax.swing.JLabel();
         frmAccount = new javax.swing.JFrame();
+        lblAccountImage = new javax.swing.JLabel();
+        lblAccountUsername = new javax.swing.JLabel();
+        txfAccountUsername = new javax.swing.JTextField();
+        lblAccountPassword = new javax.swing.JLabel();
+        pwdAccountPassword = new javax.swing.JPasswordField();
+        btnAccountSave = new javax.swing.JButton();
+        btnAccountReturn = new javax.swing.JButton();
+        btnAccountDelete = new javax.swing.JButton();
+        lblAccountError = new javax.swing.JLabel();
+        btnAccountChooseImage = new javax.swing.JButton();
+        fchChooseImage = new javax.swing.JFileChooser();
         tbpTabs = new javax.swing.JTabbedPane();
         pnlCalc = new javax.swing.JPanel();
         txfCalcHL = new javax.swing.JTextField();
@@ -113,9 +124,10 @@ public class APSScoreProUI extends javax.swing.JFrame {
         mnbMenu = new javax.swing.JMenuBar();
         mnuFile = new javax.swing.JMenu();
         mitAccount = new javax.swing.JMenuItem();
+        sepSeparator1 = new javax.swing.JPopupMenu.Separator();
         mitLogout = new javax.swing.JMenuItem();
         mitSignUp = new javax.swing.JMenuItem();
-        sepSeparator = new javax.swing.JPopupMenu.Separator();
+        sepSeparator2 = new javax.swing.JPopupMenu.Separator();
         mitClose = new javax.swing.JMenuItem();
 
         frmLogin.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -310,16 +322,89 @@ public class APSScoreProUI extends javax.swing.JFrame {
 
         lblSignUpError.setVisible(false);
 
+        frmAccount.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmAccount.setTitle("Account");
+        frmAccount.setBounds(new java.awt.Rectangle(0, 0, 400, 330));
+        frmAccount.setPreferredSize(new java.awt.Dimension(400, 330));
+
+        lblAccountUsername.setText("Username:");
+
+        lblAccountPassword.setText("Password: ");
+
+        btnAccountSave.setText("Save");
+
+        btnAccountReturn.setText("Return");
+        btnAccountReturn.addActionListener(this::btnAccountReturnActionPerformed);
+
+        btnAccountDelete.setText("Delete");
+
+        lblAccountError.setForeground(java.awt.Color.red);
+        lblAccountError.setText("Error Occurred!");
+
+        btnAccountChooseImage.setText("Choose Image");
+
         javax.swing.GroupLayout frmAccountLayout = new javax.swing.GroupLayout(frmAccount.getContentPane());
         frmAccount.getContentPane().setLayout(frmAccountLayout);
         frmAccountLayout.setHorizontalGroup(
             frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(frmAccountLayout.createSequentialGroup()
+                .addGroup(frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(frmAccountLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(frmAccountLayout.createSequentialGroup()
+                                .addComponent(lblAccountUsername)
+                                .addGap(6, 6, 6)
+                                .addComponent(txfAccountUsername))
+                            .addGroup(frmAccountLayout.createSequentialGroup()
+                                .addComponent(lblAccountPassword)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(pwdAccountPassword))))
+                    .addGroup(frmAccountLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnAccountReturn)
+                        .addGap(83, 83, 83)
+                        .addComponent(btnAccountSave)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
+                        .addComponent(btnAccountDelete))
+                    .addGroup(frmAccountLayout.createSequentialGroup()
+                        .addGap(136, 136, 136)
+                        .addGroup(frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblAccountImage, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnAccountChooseImage, javax.swing.GroupLayout.DEFAULT_SIZE, 128, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(frmAccountLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblAccountError)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         frmAccountLayout.setVerticalGroup(
             frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(frmAccountLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblAccountImage, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnAccountChooseImage)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblAccountUsername)
+                    .addComponent(txfAccountUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblAccountPassword)
+                    .addComponent(pwdAccountPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblAccountError)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(frmAccountLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAccountSave)
+                    .addComponent(btnAccountReturn)
+                    .addComponent(btnAccountDelete))
+                .addGap(27, 27, 27))
         );
+
+        lblAccountError.setVisible(false);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 0, 1100, 600));
@@ -605,7 +690,9 @@ public class APSScoreProUI extends javax.swing.JFrame {
         mitAccount.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.SHIFT_DOWN_MASK | java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mitAccount.setText("Account Settings");
         mitAccount.setToolTipText("Configoure your account");
+        mitAccount.addActionListener(this::mitAccountActionPerformed);
         mnuFile.add(mitAccount);
+        mnuFile.add(sepSeparator1);
 
         mitLogout.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mitLogout.setText("Log Out");
@@ -616,7 +703,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         mitSignUp.setText("Sign Up");
         mitSignUp.setToolTipText("Create a new APS Score Pro Account");
         mnuFile.add(mitSignUp);
-        mnuFile.add(sepSeparator);
+        mnuFile.add(sepSeparator2);
 
         mitClose.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_F4, java.awt.event.InputEvent.ALT_DOWN_MASK));
         mitClose.setText("Close");
@@ -677,6 +764,24 @@ public class APSScoreProUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSignupLoginActionPerformed
 
     /**
+     * JFrame Event Handler to switch from Account UI to Main UI
+     * @param evt 
+     */
+    private void btnAccountReturnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAccountReturnActionPerformed
+        frmAccount.setVisible(false);
+        this.setVisible(true);
+    }//GEN-LAST:event_btnAccountReturnActionPerformed
+
+    /**
+     * JFrame Event Handler to switch from Main UI to Account UI
+     * @param evt 
+     */
+    private void mitAccountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mitAccountActionPerformed
+        this.setVisible(false);
+        frmAccount.setVisible(true);
+    }//GEN-LAST:event_mitAccountActionPerformed
+
+    /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
@@ -702,6 +807,10 @@ public class APSScoreProUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAccountChooseImage;
+    private javax.swing.JButton btnAccountDelete;
+    private javax.swing.JButton btnAccountReturn;
+    private javax.swing.JButton btnAccountSave;
     private javax.swing.JButton btnCalcCalculateAPS;
     private javax.swing.JButton btnCalcMinus;
     private javax.swing.JButton btnCalcPlus;
@@ -713,9 +822,14 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbLoginUniversity;
     private javax.swing.JComboBox<String> cmbLoginUserType;
     private javax.swing.JComboBox<String> cmbSignupUniversity;
+    private javax.swing.JFileChooser fchChooseImage;
     private javax.swing.JFrame frmAccount;
     private javax.swing.JFrame frmLogin;
     private javax.swing.JFrame frmSignUp;
+    private javax.swing.JLabel lblAccountError;
+    private javax.swing.JLabel lblAccountImage;
+    private javax.swing.JLabel lblAccountPassword;
+    private javax.swing.JLabel lblAccountUsername;
     private javax.swing.JLabel lblCalcFAL;
     private javax.swing.JLabel lblCalcHL;
     private javax.swing.JLabel lblCalcLO;
@@ -758,10 +872,13 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JPanel pnlEdit;
     private javax.swing.JPanel pnlHelp;
     private javax.swing.JPanel pnlView;
+    private javax.swing.JPasswordField pwdAccountPassword;
     private javax.swing.JPasswordField pwdLoginPassword;
     private javax.swing.JPasswordField pwdSignupPassword;
-    private javax.swing.JPopupMenu.Separator sepSeparator;
+    private javax.swing.JPopupMenu.Separator sepSeparator1;
+    private javax.swing.JPopupMenu.Separator sepSeparator2;
     private javax.swing.JTabbedPane tbpTabs;
+    private javax.swing.JTextField txfAccountUsername;
     private javax.swing.JTextField txfCalcFAL;
     private javax.swing.JTextField txfCalcHL;
     private javax.swing.JTextField txfCalcLO;
