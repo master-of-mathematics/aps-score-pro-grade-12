@@ -29,6 +29,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         frmLogin.setIconImage(logo.getImage()); // Set the various ui logos to 
         frmSignUp.setIconImage(logo.getImage()); // APS Score Pro logo
         frmAccount.setIconImage(logo.getImage());
+        this.setIconImage(logo.getImage());
         
         this.setVisible(false); // Show the login screen on start-up
         frmLogin.setVisible(true);
@@ -138,6 +139,33 @@ public class APSScoreProUI extends javax.swing.JFrame {
         lblViewDegreeName = new javax.swing.JLabel();
         btnViewSearch = new javax.swing.JButton();
         pnlEdit = new javax.swing.JPanel();
+        lblEditOverallAPSScore = new javax.swing.JLabel();
+        txfEditOverallAPSScore = new javax.swing.JTextField();
+        btnEditModifyDegree = new javax.swing.JButton();
+        lblEditDegree = new javax.swing.JLabel();
+        btnEditAddDegree = new javax.swing.JButton();
+        lblEditFaculty = new javax.swing.JLabel();
+        lblEditUniversity = new javax.swing.JLabel();
+        lblEditNewDegree = new javax.swing.JLabel();
+        txfEditUniversity = new javax.swing.JTextField();
+        txfEditNewDegree = new javax.swing.JTextField();
+        cmbEditFaculty = new javax.swing.JComboBox<>();
+        cmbEditDegree = new javax.swing.JComboBox<>();
+        lblEditNewFaculty = new javax.swing.JLabel();
+        txfEditNewFaculty = new javax.swing.JTextField();
+        lblEditDescription = new javax.swing.JLabel();
+        scpEditScroll = new javax.swing.JScrollPane();
+        txaEditDescription = new javax.swing.JTextArea();
+        lblEditSubjectRequirements = new javax.swing.JLabel();
+        lblEditSubjectRequirement1 = new javax.swing.JLabel();
+        txfEditSubjectRequirement1 = new javax.swing.JTextField();
+        lblEditSubjectRequirementAPS1 = new javax.swing.JLabel();
+        txfEditSubjectRequirementAPS1 = new javax.swing.JTextField();
+        lblEditSubjectRequirement2 = new javax.swing.JLabel();
+        txfEditSubjectRequirement2 = new javax.swing.JTextField();
+        lblEditSubjectRequirementAPS2 = new javax.swing.JLabel();
+        txfEditSubjectRequirementAPS2 = new javax.swing.JTextField();
+        btnEditDeleteDegree = new javax.swing.JButton();
         pnlHelp = new javax.swing.JPanel();
         mnbMenu = new javax.swing.JMenuBar();
         mnuFile = new javax.swing.JMenu();
@@ -571,7 +599,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
                                     .addComponent(lblCalcSubject9, javax.swing.GroupLayout.Alignment.LEADING))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(pnlCalcLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txfCalcSubject8, javax.swing.GroupLayout.DEFAULT_SIZE, 540, Short.MAX_VALUE)
+                                    .addComponent(txfCalcSubject8, javax.swing.GroupLayout.DEFAULT_SIZE, 564, Short.MAX_VALUE)
                                     .addComponent(txfCalcSubject9)
                                     .addComponent(txfCalcSubject10, javax.swing.GroupLayout.Alignment.TRAILING)))
                             .addGroup(pnlCalcLayout.createSequentialGroup()
@@ -719,7 +747,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
             .addGroup(pnlViewLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scpViewScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 986, Short.MAX_VALUE)
+                    .addComponent(scpViewScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 1010, Short.MAX_VALUE)
                     .addGroup(pnlViewLayout.createSequentialGroup()
                         .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblViewUniversity)
@@ -793,15 +821,166 @@ public class APSScoreProUI extends javax.swing.JFrame {
 
         tbpTabs.addTab("View Degrees", pnlView);
 
+        lblEditOverallAPSScore.setText("Overall:");
+
+        txfEditOverallAPSScore.setText("0");
+
+        btnEditModifyDegree.setText("Modify...");
+
+        lblEditDegree.setText("Degree:");
+
+        btnEditAddDegree.setText("Add...");
+
+        lblEditFaculty.setText("Faculty:");
+
+        lblEditUniversity.setText("University:");
+
+        lblEditNewDegree.setText("New Degree:");
+
+        txfEditUniversity.setEditable(false);
+
+        cmbEditDegree.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        lblEditNewFaculty.setText("New Faculty:");
+
+        lblEditDescription.setText("Description:");
+
+        txaEditDescription.setColumns(20);
+        txaEditDescription.setLineWrap(true);
+        txaEditDescription.setRows(5);
+        txaEditDescription.setText("This degree programme (that is only presented on a full-time basis) is the specialised bachelor's degree for candidates who are preparing for the relevant qualifying examinations of the\nSouth African Institute of Chartered Accountants (SAICA).The programme BCom (Accounting Sciences), together with (the full-time) Postgraduate Diploma in Accounting Sciences is\naccredited by SAICA as part of its education requirements for the chartered accountant qualification.");
+        txaEditDescription.setWrapStyleWord(true);
+        scpEditScroll.setViewportView(txaEditDescription);
+
+        lblEditSubjectRequirements.setText("Subject Requirements:");
+
+        lblEditSubjectRequirement1.setText("Subject 1:");
+
+        txfEditSubjectRequirement1.setText("English");
+
+        lblEditSubjectRequirementAPS1.setText("Required APS:");
+
+        txfEditSubjectRequirementAPS1.setText("0");
+
+        lblEditSubjectRequirement2.setText("Subject 2:");
+
+        txfEditSubjectRequirement2.setText("Mathematics");
+
+        lblEditSubjectRequirementAPS2.setText("Required APS:");
+
+        txfEditSubjectRequirementAPS2.setText("0");
+
+        btnEditDeleteDegree.setText("Delete...");
+
         javax.swing.GroupLayout pnlEditLayout = new javax.swing.GroupLayout(pnlEdit);
         pnlEdit.setLayout(pnlEditLayout);
         pnlEditLayout.setHorizontalGroup(
             pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 998, Short.MAX_VALUE)
+            .addGroup(pnlEditLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEditLayout.createSequentialGroup()
+                        .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(pnlEditLayout.createSequentialGroup()
+                                .addComponent(lblEditSubjectRequirements)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblEditSubjectRequirement1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txfEditSubjectRequirement1, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblEditSubjectRequirementAPS1))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEditLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblEditSubjectRequirement2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txfEditSubjectRequirement2, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblEditSubjectRequirementAPS2)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txfEditSubjectRequirementAPS2)
+                            .addComponent(txfEditSubjectRequirementAPS1)))
+                    .addGroup(pnlEditLayout.createSequentialGroup()
+                        .addComponent(lblEditOverallAPSScore, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txfEditOverallAPSScore))
+                    .addGroup(pnlEditLayout.createSequentialGroup()
+                        .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(lblEditNewDegree, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblEditDescription, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblEditDegree, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblEditNewFaculty, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblEditFaculty, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblEditUniversity, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(10, 10, 10)
+                        .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txfEditNewDegree, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(cmbEditDegree, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txfEditNewFaculty, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(cmbEditFaculty, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txfEditUniversity, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(scpEditScroll, javax.swing.GroupLayout.Alignment.TRAILING)))
+                    .addGroup(pnlEditLayout.createSequentialGroup()
+                        .addComponent(btnEditAddDegree)
+                        .addGap(394, 394, 394)
+                        .addComponent(btnEditModifyDegree)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 395, Short.MAX_VALUE)
+                        .addComponent(btnEditDeleteDegree)))
+                .addContainerGap())
         );
         pnlEditLayout.setVerticalGroup(
             pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 760, Short.MAX_VALUE)
+            .addGroup(pnlEditLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditUniversity)
+                    .addComponent(txfEditUniversity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditFaculty)
+                    .addComponent(cmbEditFaculty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditNewFaculty)
+                    .addComponent(txfEditNewFaculty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditDegree)
+                    .addComponent(cmbEditDegree, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditNewDegree)
+                    .addComponent(txfEditNewDegree, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlEditLayout.createSequentialGroup()
+                        .addComponent(scpEditScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 492, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                    .addGroup(pnlEditLayout.createSequentialGroup()
+                        .addComponent(lblEditDescription)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditSubjectRequirements)
+                    .addComponent(lblEditSubjectRequirement1)
+                    .addComponent(txfEditSubjectRequirement1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEditSubjectRequirementAPS1)
+                    .addComponent(txfEditSubjectRequirementAPS1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditSubjectRequirement2)
+                    .addComponent(txfEditSubjectRequirement2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEditSubjectRequirementAPS2)
+                    .addComponent(txfEditSubjectRequirementAPS2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(9, 9, 9)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblEditOverallAPSScore)
+                    .addComponent(txfEditOverallAPSScore, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnEditModifyDegree)
+                    .addComponent(btnEditAddDegree)
+                    .addComponent(btnEditDeleteDegree))
+                .addContainerGap())
         );
 
         tbpTabs.addTab("Edit Degrees", pnlEdit);
@@ -810,7 +989,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         pnlHelp.setLayout(pnlHelpLayout);
         pnlHelpLayout.setHorizontalGroup(
             pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 998, Short.MAX_VALUE)
+            .addGap(0, 1022, Short.MAX_VALUE)
         );
         pnlHelpLayout.setVerticalGroup(
             pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -948,12 +1127,17 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JButton btnCalcCalculateAPS;
     private javax.swing.JButton btnCalcMinus;
     private javax.swing.JButton btnCalcPlus;
+    private javax.swing.JButton btnEditAddDegree;
+    private javax.swing.JButton btnEditDeleteDegree;
+    private javax.swing.JButton btnEditModifyDegree;
     private javax.swing.JButton btnLoginLogin;
     private javax.swing.JButton btnLoginSignUp;
     private javax.swing.JButton btnSignupLogin;
     private javax.swing.JButton btnSignupSignup;
     private javax.swing.JButton btnViewSearch;
     private javax.swing.JComboBox<String> cmbCalcMethod;
+    private javax.swing.JComboBox<String> cmbEditDegree;
+    private javax.swing.JComboBox<String> cmbEditFaculty;
     private javax.swing.JComboBox<String> cmbLoginUniversity;
     private javax.swing.JComboBox<String> cmbLoginUserType;
     private javax.swing.JComboBox<String> cmbSignupUniversity;
@@ -990,6 +1174,18 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JLabel lblCalcSubject7;
     private javax.swing.JLabel lblCalcSubject8;
     private javax.swing.JLabel lblCalcSubject9;
+    private javax.swing.JLabel lblEditDegree;
+    private javax.swing.JLabel lblEditDescription;
+    private javax.swing.JLabel lblEditFaculty;
+    private javax.swing.JLabel lblEditNewDegree;
+    private javax.swing.JLabel lblEditNewFaculty;
+    private javax.swing.JLabel lblEditOverallAPSScore;
+    private javax.swing.JLabel lblEditSubjectRequirement1;
+    private javax.swing.JLabel lblEditSubjectRequirement2;
+    private javax.swing.JLabel lblEditSubjectRequirementAPS1;
+    private javax.swing.JLabel lblEditSubjectRequirementAPS2;
+    private javax.swing.JLabel lblEditSubjectRequirements;
+    private javax.swing.JLabel lblEditUniversity;
     private javax.swing.JLabel lblLoginError;
     private javax.swing.JLabel lblLoginPassword;
     private javax.swing.JLabel lblLoginUniversity;
@@ -1021,11 +1217,13 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JPasswordField pwdAccountPassword;
     private javax.swing.JPasswordField pwdLoginPassword;
     private javax.swing.JPasswordField pwdSignupPassword;
+    private javax.swing.JScrollPane scpEditScroll;
     private javax.swing.JScrollPane scpViewScroll;
     private javax.swing.JPopupMenu.Separator sepSeparator1;
     private javax.swing.JPopupMenu.Separator sepSeparator2;
     private javax.swing.JTabbedPane tbpTabs;
     private javax.swing.JToggleButton tbtnViewUseMyAPS;
+    private javax.swing.JTextArea txaEditDescription;
     private javax.swing.JTextArea txaViewDescription;
     private javax.swing.JTextField txfAccountUsername;
     private javax.swing.JTextField txfCalcFAL;
@@ -1039,6 +1237,14 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JTextField txfCalcSubject7;
     private javax.swing.JTextField txfCalcSubject8;
     private javax.swing.JTextField txfCalcSubject9;
+    private javax.swing.JTextField txfEditNewDegree;
+    private javax.swing.JTextField txfEditNewFaculty;
+    private javax.swing.JTextField txfEditOverallAPSScore;
+    private javax.swing.JTextField txfEditSubjectRequirement1;
+    private javax.swing.JTextField txfEditSubjectRequirement2;
+    private javax.swing.JTextField txfEditSubjectRequirementAPS1;
+    private javax.swing.JTextField txfEditSubjectRequirementAPS2;
+    private javax.swing.JTextField txfEditUniversity;
     private javax.swing.JTextField txfLoginUsername;
     private javax.swing.JTextField txfSignupNewUniversity;
     private javax.swing.JTextField txfSignupUsername;

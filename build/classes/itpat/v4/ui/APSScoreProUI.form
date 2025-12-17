@@ -700,7 +700,7 @@
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="txfCalcSubject8" pref="540" max="32767" attributes="0"/>
+                                          <Component id="txfCalcSubject8" pref="564" max="32767" attributes="0"/>
                                           <Component id="txfCalcSubject9" alignment="0" max="32767" attributes="0"/>
                                           <Component id="txfCalcSubject10" alignment="1" max="32767" attributes="0"/>
                                       </Group>
@@ -1043,7 +1043,7 @@
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="scpViewScroll" alignment="0" pref="986" max="32767" attributes="0"/>
+                          <Component id="scpViewScroll" alignment="0" pref="1010" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="lblViewUniversity" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -1293,15 +1293,289 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <EmptySpace min="0" pref="998" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Component id="lblEditSubjectRequirements" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="lblEditSubjectRequirement1" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="txfEditSubjectRequirement1" min="-2" pref="219" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="lblEditSubjectRequirementAPS1" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="102" alignment="1" attributes="0">
+                                      <EmptySpace max="32767" attributes="0"/>
+                                      <Component id="lblEditSubjectRequirement2" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="txfEditSubjectRequirement2" min="-2" pref="219" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="lblEditSubjectRequirementAPS2" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="txfEditSubjectRequirementAPS2" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="txfEditSubjectRequirementAPS1" alignment="0" max="32767" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblEditOverallAPSScore" min="-2" pref="118" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txfEditOverallAPSScore" max="32767" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                  <Component id="lblEditNewDegree" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="lblEditDescription" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="lblEditDegree" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lblEditNewFaculty" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lblEditFaculty" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lblEditUniversity" alignment="0" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="txfEditNewDegree" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="cmbEditDegree" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="txfEditNewFaculty" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="cmbEditFaculty" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="txfEditUniversity" alignment="1" max="32767" attributes="0"/>
+                                  <Component id="scpEditScroll" alignment="1" max="32767" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="btnEditAddDegree" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="394" max="-2" attributes="0"/>
+                              <Component id="btnEditModifyDegree" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace pref="395" max="32767" attributes="0"/>
+                              <Component id="btnEditDeleteDegree" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                  </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <EmptySpace min="0" pref="760" max="32767" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditUniversity" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditUniversity" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditFaculty" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbEditFaculty" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditNewFaculty" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditNewFaculty" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbEditDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditNewDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditNewDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="scpEditScroll" pref="492" max="32767" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblEditDescription" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditSubjectRequirements" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblEditSubjectRequirement1" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditSubjectRequirement1" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblEditSubjectRequirementAPS1" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditSubjectRequirementAPS1" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditSubjectRequirement2" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditSubjectRequirement2" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblEditSubjectRequirementAPS2" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditSubjectRequirementAPS2" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="lblEditOverallAPSScore" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txfEditOverallAPSScore" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnEditModifyDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEditAddDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnEditDeleteDegree" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="-2" attributes="0"/>
+                  </Group>
               </Group>
             </DimensionLayout>
           </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblEditOverallAPSScore">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Overall:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditOverallAPSScore">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="0"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnEditModifyDegree">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Modify..."/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditDegree">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Degree:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnEditAddDegree">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Add..."/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditFaculty">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Faculty:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditUniversity">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="University:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditNewDegree">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="New Degree:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditUniversity">
+              <Properties>
+                <Property name="editable" type="boolean" value="false"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditNewDegree">
+            </Component>
+            <Component class="javax.swing.JComboBox" name="cmbEditFaculty">
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JComboBox" name="cmbEditDegree">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="4">
+                    <StringItem index="0" value="Item 1"/>
+                    <StringItem index="1" value="Item 2"/>
+                    <StringItem index="2" value="Item 3"/>
+                    <StringItem index="3" value="Item 4"/>
+                  </StringArray>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditNewFaculty">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="New Faculty:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditNewFaculty">
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditDescription">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Description:"/>
+              </Properties>
+            </Component>
+            <Container class="javax.swing.JScrollPane" name="scpEditScroll">
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTextArea" name="txaEditDescription">
+                  <Properties>
+                    <Property name="columns" type="int" value="20"/>
+                    <Property name="lineWrap" type="boolean" value="true"/>
+                    <Property name="rows" type="int" value="5"/>
+                    <Property name="text" type="java.lang.String" value="This degree programme (that is only presented on a full-time basis) is the specialised bachelor&apos;s degree for candidates who are preparing for the relevant qualifying examinations of the&#xa;South African Institute of Chartered Accountants (SAICA).The programme BCom (Accounting Sciences), together with (the full-time) Postgraduate Diploma in Accounting Sciences is&#xa;accredited by SAICA as part of its education requirements for the chartered accountant qualification."/>
+                    <Property name="wrapStyleWord" type="boolean" value="true"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="lblEditSubjectRequirements">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Subject Requirements:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditSubjectRequirement1">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Subject 1:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditSubjectRequirement1">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="English"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditSubjectRequirementAPS1">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Required APS:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditSubjectRequirementAPS1">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="0"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditSubjectRequirement2">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Subject 2:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditSubjectRequirement2">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Mathematics"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblEditSubjectRequirementAPS2">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Required APS:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="txfEditSubjectRequirementAPS2">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="0"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnEditDeleteDegree">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Delete..."/>
+              </Properties>
+            </Component>
+          </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="pnlHelp">
           <Constraints>
@@ -1315,7 +1589,7 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <EmptySpace min="0" pref="998" max="32767" attributes="0"/>
+                  <EmptySpace min="0" pref="1022" max="32767" attributes="0"/>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
