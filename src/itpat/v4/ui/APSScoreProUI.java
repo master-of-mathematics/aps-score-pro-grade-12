@@ -119,6 +119,24 @@ public class APSScoreProUI extends javax.swing.JFrame {
         btnCalcMinus = new javax.swing.JButton();
         btnCalcPlus = new javax.swing.JButton();
         pnlView = new javax.swing.JPanel();
+        lblViewAPSRequirements = new javax.swing.JLabel();
+        lblViewSubjectRequirement1 = new javax.swing.JLabel();
+        lblViewSubjectRequirement2 = new javax.swing.JLabel();
+        lblViewOverallAPSScore = new javax.swing.JLabel();
+        txfViewSubjectRequirementAPS1 = new javax.swing.JTextField();
+        txfViewSubjectRequirementAPS2 = new javax.swing.JTextField();
+        txfViewOverallAPSScore = new javax.swing.JTextField();
+        tbtnViewUseMyAPS = new javax.swing.JToggleButton();
+        lblViewUniversity = new javax.swing.JLabel();
+        scpViewScroll = new javax.swing.JScrollPane();
+        txaViewDescription = new javax.swing.JTextArea();
+        cmbViewUniversity = new javax.swing.JComboBox<>();
+        cmbViewDegree = new javax.swing.JComboBox<>();
+        lblViewDegree = new javax.swing.JLabel();
+        cmbViewFaculty = new javax.swing.JComboBox<>();
+        lblViewFaculty = new javax.swing.JLabel();
+        lblViewDegreeName = new javax.swing.JLabel();
+        btnViewSearch = new javax.swing.JButton();
         pnlEdit = new javax.swing.JPanel();
         pnlHelp = new javax.swing.JPanel();
         mnbMenu = new javax.swing.JMenuBar();
@@ -407,9 +425,12 @@ public class APSScoreProUI extends javax.swing.JFrame {
         lblAccountError.setVisible(false);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBounds(new java.awt.Rectangle(0, 0, 1100, 600));
+        setBounds(new java.awt.Rectangle(0, 0, 1100, 760));
+        setName("Main UI"); // NOI18N
+        setPreferredSize(new java.awt.Dimension(1100, 760));
 
         tbpTabs.setTabPlacement(javax.swing.JTabbedPane.LEFT);
+        tbpTabs.setPreferredSize(new java.awt.Dimension(1100, 760));
 
         txfCalcHL.setText("0");
 
@@ -641,20 +662,133 @@ public class APSScoreProUI extends javax.swing.JFrame {
                 .addGroup(pnlCalcLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCalcScore)
                     .addComponent(txfCalcScore, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(363, Short.MAX_VALUE))
+                .addContainerGap(523, Short.MAX_VALUE))
         );
 
         tbpTabs.addTab("Calculate APS", pnlCalc);
+
+        lblViewAPSRequirements.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblViewAPSRequirements.setText("APS Requirements");
+
+        lblViewSubjectRequirement1.setText("Subject 1:");
+
+        lblViewSubjectRequirement2.setText("Subject 2:");
+
+        lblViewOverallAPSScore.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblViewOverallAPSScore.setText("Overall:");
+
+        txfViewSubjectRequirementAPS1.setEditable(false);
+        txfViewSubjectRequirementAPS1.setText("0");
+
+        txfViewSubjectRequirementAPS2.setEditable(false);
+        txfViewSubjectRequirementAPS2.setText("0");
+
+        txfViewOverallAPSScore.setEditable(false);
+        txfViewOverallAPSScore.setText("0");
+
+        tbtnViewUseMyAPS.setText("Use my APS...");
+
+        lblViewUniversity.setText("University:");
+
+        txaViewDescription.setEditable(false);
+        txaViewDescription.setColumns(20);
+        txaViewDescription.setLineWrap(true);
+        txaViewDescription.setRows(5);
+        txaViewDescription.setWrapStyleWord(true);
+        scpViewScroll.setViewportView(txaViewDescription);
+
+        cmbViewUniversity.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        cmbViewDegree.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        lblViewDegree.setText("Degree:");
+
+        cmbViewFaculty.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        lblViewFaculty.setText("Faculty:");
+
+        lblViewDegreeName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblViewDegreeName.setText("Degree");
+
+        btnViewSearch.setIcon(new javax.swing.ImageIcon(getClass().getResource("/search.png"))); // NOI18N
 
         javax.swing.GroupLayout pnlViewLayout = new javax.swing.GroupLayout(pnlView);
         pnlView.setLayout(pnlViewLayout);
         pnlViewLayout.setHorizontalGroup(
             pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 998, Short.MAX_VALUE)
+            .addGroup(pnlViewLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scpViewScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 986, Short.MAX_VALUE)
+                    .addGroup(pnlViewLayout.createSequentialGroup()
+                        .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblViewUniversity)
+                            .addComponent(lblViewDegree)
+                            .addComponent(lblViewFaculty))
+                        .addGap(29, 29, 29)
+                        .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbViewDegree, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbViewUniversity, javax.swing.GroupLayout.Alignment.TRAILING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbViewFaculty, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addGroup(pnlViewLayout.createSequentialGroup()
+                        .addComponent(tbtnViewUseMyAPS)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnViewSearch))
+                    .addGroup(pnlViewLayout.createSequentialGroup()
+                        .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblViewAPSRequirements)
+                            .addComponent(lblViewDegreeName)
+                            .addGroup(pnlViewLayout.createSequentialGroup()
+                                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblViewSubjectRequirement1)
+                                    .addComponent(lblViewSubjectRequirement2)
+                                    .addComponent(lblViewOverallAPSScore))
+                                .addGap(74, 74, 74)
+                                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txfViewSubjectRequirementAPS1)
+                                    .addComponent(txfViewSubjectRequirementAPS2)
+                                    .addComponent(txfViewOverallAPSScore))))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         pnlViewLayout.setVerticalGroup(
             pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
+            .addGroup(pnlViewLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViewUniversity)
+                    .addComponent(cmbViewUniversity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViewFaculty)
+                    .addComponent(cmbViewFaculty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViewDegree)
+                    .addComponent(cmbViewDegree, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnViewSearch)
+                    .addComponent(tbtnViewUseMyAPS))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblViewDegreeName)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scpViewScroll, javax.swing.GroupLayout.PREFERRED_SIZE, 397, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblViewAPSRequirements)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViewSubjectRequirement1)
+                    .addComponent(txfViewSubjectRequirementAPS1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViewSubjectRequirement2)
+                    .addComponent(txfViewSubjectRequirementAPS2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlViewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViewOverallAPSScore)
+                    .addComponent(txfViewOverallAPSScore, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6))
         );
 
         tbpTabs.addTab("View Degrees", pnlView);
@@ -667,7 +801,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         );
         pnlEditLayout.setVerticalGroup(
             pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
+            .addGap(0, 760, Short.MAX_VALUE)
         );
 
         tbpTabs.addTab("Edit Degrees", pnlEdit);
@@ -680,7 +814,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         );
         pnlHelpLayout.setVerticalGroup(
             pnlHelpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
+            .addGap(0, 760, Short.MAX_VALUE)
         );
 
         tbpTabs.addTab("Help", pnlHelp);
@@ -719,11 +853,11 @@ public class APSScoreProUI extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tbpTabs)
+            .addComponent(tbpTabs, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tbpTabs, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(tbpTabs, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -818,10 +952,14 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JButton btnLoginSignUp;
     private javax.swing.JButton btnSignupLogin;
     private javax.swing.JButton btnSignupSignup;
+    private javax.swing.JButton btnViewSearch;
     private javax.swing.JComboBox<String> cmbCalcMethod;
     private javax.swing.JComboBox<String> cmbLoginUniversity;
     private javax.swing.JComboBox<String> cmbLoginUserType;
     private javax.swing.JComboBox<String> cmbSignupUniversity;
+    private javax.swing.JComboBox<String> cmbViewDegree;
+    private javax.swing.JComboBox<String> cmbViewFaculty;
+    private javax.swing.JComboBox<String> cmbViewUniversity;
     private javax.swing.JFileChooser fchChooseImage;
     private javax.swing.JFrame frmAccount;
     private javax.swing.JFrame frmLogin;
@@ -862,6 +1000,14 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JLabel lblSignupPassword;
     private javax.swing.JLabel lblSignupUniversity;
     private javax.swing.JLabel lblSignupUsername;
+    private javax.swing.JLabel lblViewAPSRequirements;
+    private javax.swing.JLabel lblViewDegree;
+    private javax.swing.JLabel lblViewDegreeName;
+    private javax.swing.JLabel lblViewFaculty;
+    private javax.swing.JLabel lblViewOverallAPSScore;
+    private javax.swing.JLabel lblViewSubjectRequirement1;
+    private javax.swing.JLabel lblViewSubjectRequirement2;
+    private javax.swing.JLabel lblViewUniversity;
     private javax.swing.JMenuItem mitAccount;
     private javax.swing.JMenuItem mitClose;
     private javax.swing.JMenuItem mitLogout;
@@ -875,9 +1021,12 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JPasswordField pwdAccountPassword;
     private javax.swing.JPasswordField pwdLoginPassword;
     private javax.swing.JPasswordField pwdSignupPassword;
+    private javax.swing.JScrollPane scpViewScroll;
     private javax.swing.JPopupMenu.Separator sepSeparator1;
     private javax.swing.JPopupMenu.Separator sepSeparator2;
     private javax.swing.JTabbedPane tbpTabs;
+    private javax.swing.JToggleButton tbtnViewUseMyAPS;
+    private javax.swing.JTextArea txaViewDescription;
     private javax.swing.JTextField txfAccountUsername;
     private javax.swing.JTextField txfCalcFAL;
     private javax.swing.JTextField txfCalcHL;
@@ -893,5 +1042,8 @@ public class APSScoreProUI extends javax.swing.JFrame {
     private javax.swing.JTextField txfLoginUsername;
     private javax.swing.JTextField txfSignupNewUniversity;
     private javax.swing.JTextField txfSignupUsername;
+    private javax.swing.JTextField txfViewOverallAPSScore;
+    private javax.swing.JTextField txfViewSubjectRequirementAPS1;
+    private javax.swing.JTextField txfViewSubjectRequirementAPS2;
     // End of variables declaration//GEN-END:variables
 }
