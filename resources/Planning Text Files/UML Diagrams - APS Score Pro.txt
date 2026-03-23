@@ -1,0 +1,125 @@
+UML DIAGRAMS - GRADE 12 PAT
+---------------------------
+
+BASE CLASSES
+------------
+Database.java
+- URL : String (static)
+- conn : Connection
+- resultSet: ResultSet
+- stmnt: PeparedStatement
+
++ Constructor()
++ processResultSet(rs : ResultSet) : Object[][]
++ query(stmnt : String)
++ update(update: String)
++ getConnection() : Connection
++ toString() : String
+
+
+Degree.java 
+- degreeID : Integer
+- facultyID : Integer
+- degreeName : String
+- apsScore : Integer
+- description : String
+- requirements : RequirementArray
+
++ Constructor(name : String, score : Integer, descr : String)
++ getDegreeID() : Integer
++ getFacultyID() : Integer
++ getDegreeName() : String
++ getAPSScore() : Integer
++ getDescription() : String
++ getSubjectRequirements() : SubjectRequirementArray
++ setDegreeID(id : Integer)
++ setFacultyID(idFaculty : Integer)
++ setDegreeName(name: String)
++ setAPSScore(score : Integer)
++ setDescription(descr : String)
++ setSubjectRequirements(requirements : SubjectRequirementArray)
++ toString() : String
+
+
+Faculty.java 
+- facultyID : Integer
+- universityID : Integer
+- facultyName : String
+- degrees : DegreeArray
+
++ Constructor(name : String)
++ getFacultyID() : Integer
++ getUnversityID() : Integer
++ getFacultyName() : String
++ getDegrees() : DegreeArray
++ setFacultyID(id : Integer)
++ setUniversityID(idUniversity : Integer)
++ setFacultyName(name : String)
++ setDegrees(degreeArr : DegreeArray)
++ toString() : String
+
+
+Help.java 
+- helpTopic : String
+- helpDescription : String
+
++ Constructor(topic : String, description: String)
++ getHelpTopic() : String
++ getHelpDescription() : String
++ setHelpTopic(topic : String)
++ setHelpDescription(description : String)
++ toString() : String
+
+
+SubjectRequirement.java 
+- requirementID : Integer
+- degreeID : Integer
+- subjectName : String
+- apsScore : Integer
+
++ Constructor(subject : String, score : Integer)
++ getRequiremntID() : Integer
++ getDegreeID() : Integer
++ getSubjectName() : String
++ getAPSScore() : Integer
++ setRequirementID(id : Integer)
++ setDegreeId(idDegree : Integer)
++ setSubjectName(name : String)
++ setAPSScore(score : Integer)
++ toString() : String
+
+
+University.java 
+- universityID : Integer
+- universityName : String
+
++ Constructor(id : Integer, name : String)
++ getUnversityID() : Integer
++ getUnversityName() : String
++ setUniversityID(id : Integer)
++ setUniversityName(name : String)
++ toString() : String
+
+
+User.java 
+- userID : Integer
+- universityID : Integer
+- username : String
+- password : String
+
++ Constructor(name : String, pass : String)
++ getUserID() : Integer
++ getUnversityID() : Integer
++ getUsername() : String
++ getPassword() : String
++ setUserID(id : Integer)
++ setUniversityID(idUniversity : Integer)
++ setUsername(name : String)
++ setPassword(pass : String)
++ toString() : String
+
+ARRAY CLASSES
+-------------
+
+MANAGER CLASSES
+---------------

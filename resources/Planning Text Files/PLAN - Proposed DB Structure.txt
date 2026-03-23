@@ -1,0 +1,8 @@
+DB Design
+	tblDegrees
+	tblFaculties
+	tblHelp
+	tblRequirements
+	tblStudents
+	tblAdmins
+	tblUniversities

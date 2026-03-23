@@ -1,0 +1,29 @@
+SRC
+	backend
+		base
+			user
+				User
+				Student (User)
+				Admin (User)
+			Degree
+			Requirement
+			University
+			Faculty
+			Database
+			Help
+		array
+			DegreeArray
+			RequirementArray
+			UserArray
+			UniversityArray
+			FacultyArray
+			HelpArray
+	manager
+		APSScoreProManager
+		DegreeManager
+		UserManager
+		RequirementManager
+		UniManager
+		HelpManager
+	frontend
+		APSScoreProUI

@@ -4,7 +4,8 @@
  */
 package itpat.v4.ui;
 
-import javax.swing.ImageIcon;
+import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -356,7 +357,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
                             .addGroup(frmSignUpLayout.createSequentialGroup()
                                 .addComponent(txfSignUpUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE)))))
-                .addContainerGap(55, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         frmSignUpLayout.setVerticalGroup(
             frmSignUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -397,7 +398,6 @@ public class APSScoreProUI extends javax.swing.JFrame {
         frmAccount.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         frmAccount.setTitle("Account");
         frmAccount.setBounds(new java.awt.Rectangle(0, 0, 400, 330));
-        frmAccount.setPreferredSize(new java.awt.Dimension(400, 330));
 
         lblAccountUsername.setText("Username:");
 
@@ -414,6 +414,7 @@ public class APSScoreProUI extends javax.swing.JFrame {
         lblAccountError.setText("Error Occurred!");
 
         btnAccountChooseImage.setText("Choose Image");
+        btnAccountChooseImage.addActionListener(this::btnAccountChooseImageActionPerformed);
 
         javax.swing.GroupLayout frmAccountLayout = new javax.swing.GroupLayout(frmAccount.getContentPane());
         frmAccount.getContentPane().setLayout(frmAccountLayout);
@@ -477,6 +478,10 @@ public class APSScoreProUI extends javax.swing.JFrame {
         );
 
         lblAccountError.setVisible(false);
+
+        fchChooseImage.setCurrentDirectory(new java.io.File("C:\\Users\\Jethro\\Documents\\NetBeansProjects\\Gr12PATJethroKarusseitAPSScorePro\\resources\\Images\\User Images"));
+        fchChooseImage.setDialogTitle("Choose Image");
+        fchChooseImage.setFileFilter(new FileNameExtensionFilter("PNG Image", "png"));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBounds(new java.awt.Rectangle(0, 0, 1100, 760));
@@ -916,7 +921,6 @@ public class APSScoreProUI extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(lblEditSubjectRequirementAPS1))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlEditLayout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(lblEditSubjectRequirement2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(txfEditSubjectRequirement2, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -979,12 +983,11 @@ public class APSScoreProUI extends javax.swing.JFrame {
                     .addComponent(txfEditNewDegree, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlEditLayout.createSequentialGroup()
-                        .addComponent(scpEditScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 492, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
+                    .addComponent(scpEditScroll, javax.swing.GroupLayout.DEFAULT_SIZE, 492, Short.MAX_VALUE)
                     .addGroup(pnlEditLayout.createSequentialGroup()
                         .addComponent(lblEditDescription)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlEditLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblEditSubjectRequirements)
                     .addComponent(lblEditSubjectRequirement1)
@@ -1198,6 +1201,10 @@ public class APSScoreProUI extends javax.swing.JFrame {
         frmSignUp.setVisible(false);
         frmLogin.setVisible(true);
     }//GEN-LAST:event_btnSignUpLoginActionPerformed
+
+    private void btnAccountChooseImageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAccountChooseImageActionPerformed
+        fchChooseImage.showOpenDialog(null);
+    }//GEN-LAST:event_btnAccountChooseImageActionPerformed
 
     /**
      * @param args the command line arguments
